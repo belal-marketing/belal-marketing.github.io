@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belal Marketing | بلال للتسويق</title>
+<meta name="claude:search" content="A one-page bilingual Arabic and English website for Belal's marketing services. Visitors switch language, browse services and send a WhatsApp message. Deep blue with a yellow highlight.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fb;--ink:#0d2240;--soft:#4a5b75;--blue:#1742b5;--on:#fff;--sun:#ffc92e;--line:#cdd7e8;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a1426;--ink:#eef3fc;--soft:#a9b8d1;--blue:#16317f;--line:#263653;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0a1426;--ink:#eef3fc;--soft:#a9b8d1;--blue:#16317f;--line:#263653;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:52rem;margin:auto;padding:0 1.25rem}
+.hero{background:var(--blue);color:#fff;padding:1rem 0 3.5rem}
+nav{display:flex;justify-content:space-between;align-items:center;font-weight:900;margin-bottom:3rem}
+button{font:600 .95rem Cairo,sans-serif;background:none;color:#fff;border:1px solid #fff;border-radius:2rem;padding:.3rem 1rem;cursor:pointer}
+h1{font-size:clamp(2rem,8vw,3.5rem);font-weight:900;line-height:1.35;max-width:18ch}
+.hero p{margin:1rem 0 1.75rem;max-width:34rem;font-size:1.1rem}
+.cta{display:inline-block;background:var(--sun);color:#0d2240;font-weight:900;text-decoration:none;padding:.8rem 1.6rem;border-radius:.5rem .5rem .5rem 0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+section{padding-block:3rem}
+h2{font-size:1.7rem;margin-bottom:1rem}
+li{list-style:none;border-top:1px solid var(--line);padding:1.1rem 0}
+li b{display:block;font-size:1.2rem}
+li span,.end p{color:var(--soft)}
+.end{text-align:center}.end p{margin-bottom:1.25rem}
+.num{display:block;margin-top:.75rem}
+[lang=ar] .en,[lang=en] .ar{display:none}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav><span><span class="ar">بلال للتسويق</span><span class="en">Belal Marketing</span></span>
+<button id="lang" type="button">English</button></nav>
+<h1><span class="ar">خلّي الناس تعرف شغلك وتكلمك</span><span class="en">Get your business seen and contacted</span></h1>
+<p><span class="ar">أنا بلال، بساعدك تسوّق لمشروعك بخطة واضحة ومحتوى يوصل للعميل المناسب.</span><span class="en">I’m Belal. I help you market your business with a clear plan and content that reaches the right customers.</span></p>
+<a class="cta wa"><span class="ar">كلّمني على واتساب</span><span class="en">Message me on WhatsApp</span></a>
+</div></header>
+<main class="wrap">
+<section>
+<h2><span class="ar">أقدر أساعدك في إيه؟</span><span class="en">How I can help</span></h2>
+<ul>
+<li><b class="ar">إدارة السوشيال ميديا</b><b class="en">Social media management</b><span class="ar">أفكار ومنشورات منتظمة ومتابعة للرسائل.</span><span class="en">Regular ideas and posts, plus message follow-up.</span></li>
+<li><b class="ar">الإعلانات الممولة</b><b class="en">Paid advertising</b><span class="ar">حملات على الجمهور المناسب ومتابعة النتائج.</span><span class="en">Campaigns aimed at the right audience, with results tracked.</span></li>
+<li><b class="ar">كتابة المحتوى والتصميم</b><b class="en">Content and design</b><span class="ar">كلام وتصاميم تعبّر عن مشروعك.</span><span class="en">Copy and visuals that sound and look like your business.</span></li>
+</ul>
+</section>
+<section class="end">
+<h2><span class="ar">نبدأ؟</span><span class="en">Ready to start?</span></h2>
+<p><span class="ar">ابعتلي اسم مشروعك ومحتاج إيه.</span><span class="en">Send me your business name and what you need.</span></p>
+<a class="cta wa"><span class="ar">ابعت رسالة</span><span class="en">Send a message</span></a>
+<bdi class="num" dir="ltr">+20 127 805 6077</bdi>
+</section>
+</main>
+<script>
+const root=document.documentElement,btn=document.getElementById('lang');
+function setLang(l){
+  root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+  btn.textContent=l==='ar'?'English':'العربية';
+  const t=l==='ar'?'أهلاً بلال، محتاج مساعدة في التسويق لمشروعي.':'Hi Belal, I’d like help marketing my business.';
+  document.querySelectorAll('.wa').forEach(a=>{a.href='https://wa.me/201278056077?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener'});
+}
+let saved;try{saved=localStorage.getItem('lang')}catch(e){}
+setLang(saved||((navigator.language||'ar').startsWith('en')?'en':'ar'));
+btn.onclick=()=>{const l=root.lang==='ar'?'en':'ar';setLang(l);try{localStorage.setItem('lang',l)}catch(e){}};
+</script>
+</body>
+</html>
